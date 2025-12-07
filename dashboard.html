@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>E-Commerce Dashboard</title>
+   <link rel="icon" href="Images/SHOP.png" type="image/png">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+   <style>
+       body { 
+            background-color: #e8f5e9; 
+            color: #212529;
+        }
+
+       .card {
+           height: 100%;
+           padding: 10px;
+        }
+
+       .card-img-top {
+           height: 120px;
+           width: 120px;
+           object-fit: contain;
+           display: block;
+           margin: 0 auto;
+           border-radius: 40%;
+           background: #f1f3f5;
+           padding: 10px;
+           box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+
+       .navbar-brand {
+           font-weight: 600;
+           font-size: 20px;
+        }
+
+       .welcome-box {
+           background: #e8d9ff;
+           border-radius: 20px;
+           padding: 35px;
+        }
+
+       .welcome-illustration img {
+           width: 120px;
+        }
+
+       .small-card {
+           padding: 22px;
+           border-radius: 16px;
+           color: #fff;
+           font-weight: 600;
+           text-align: center;
+        }
+
+       .navbar-nav .nav-link.active {
+            color: #198754 !important; 
+            border-bottom: 2px solid #198754;
+        }
+
+       footer { 
+            text-align: center; padding: 20px; color: #555; font-size: 14px; 
+        }
+
+       .dark-mode {
+           background-color: #121212 !important;
+           color: #f8f9fa !important;
+       }
+
+       .dark-mode .navbar,
+       .dark-mode .bg-white {
+           background-color: #1e1e1e !important;
+       }
+
+       .dark-mode .navbar-nav .nav-link {
+           color: #f8f9fa !important;
+       }
+
+       .dark-mode .navbar-nav .nav-link.active {
+           color: #0d6efd !important;
+           border-bottom: 2px solid #0d6efd;
+       }
+
+       .dark-mode .form-control {
+           background-color: #333;
+           color: #f8f9fa;
+           border-color: #555;
+       }
+
+       .dark-mode .btn-outline-success {
+           color: #f8f9fa;
+           border-color: #f8f9fa;
+       }
+
+       .dark-mode .btn-outline-success:hover {
+           background-color: #f8f9fa;
+           color: #000;
+       }
+
+       .dark-mode .welcome-box {
+           background-color: #2c2c2c !important;
+           color: #f8f9fa !important;
+       }
+
+       .dark-mode .small-card {
+           opacity: 0.9;
+       }
+
+       .dark-mode .table-primary {
+           background-color: #2c2c2c !important;
+           color: #f8f9fa !important;
+       }
+
+       .dark-mode .table-striped>tbody>tr:nth-of-type(odd) {
+           background-color: #1c1c1c;
+       }
+
+       .dark-mode span.text-primary,
+       .dark-mode small.text-muted,
+       .dark-mode .fw-semibold,
+       .dark-mode .welcome-box h2,
+       .dark-mode .welcome-box p,
+       .dark-mode h6.fw-bold,
+       .dark-mode .form-control::placeholder {
+           color: #f8f9fa !important;
+       }
+
+       .dark-mode ::placeholder {
+           color: #f8f9fa !important;
+           opacity: 0.8;
+       }
+
+       .dark-mode .d-flex.align-items-center.bg-light.px-3.py-2.rounded-3 span,
+       .dark-mode .d-flex.align-items-center.bg-light.px-3.py-2.rounded-3 i {
+           color: #000 !important;
+       }
+   </style>
+</head>
+
+<body>
+
+
+
+ <nav class="navbar navbar-expand-lg bg-white px-3 shadow-sm sticky-top">
+        <div class="container-fluid">
+            
+            <a class="navbar-brand fw-bold text-success me-4" href="#"> Dashboards</a>
+
+            <button class="btn btn-outline-secondary me-2" onclick="toggleDarkMode()">
+                <i id="modeIcon" class="bi bi-moon-fill"></i>
+            </button>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                
+                <form class="d-flex my-2 my-lg-0 me-auto" role="search">
+                    <input id="searchInput" class="form-control me-2" type="search" placeholder="Search Orders..." aria-label="Search" style="max-width: 300px;">
+                    <button class="btn btn-outline-success" type="button">Search</button>
+                </form>
+
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold" href="dashboard.html">
+                            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="product.html">
+                            <i class="bi bi-box-seam me-2"></i>Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">
+                            <i class="bi bi-tags me-2"></i>Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">
+                            <i class="bi bi-cart3 me-2"></i>Orders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">
+                            <i class="bi bi-person-circle me-2"></i>Profile
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item d-lg-none"><hr class="dropdown-divider"></li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger fw-semibold" href="logout.html">
+                            <i class="bi bi-box-arrow-right me-2"></i>Log out
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+<div class="container py-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <span class="text-primary fw-semibold">Monday,</span>
+        <small class="text-muted">19 July 2025</small>
+    </div>
+
+    <div class="d-flex align-items-center">
+        <i class="bi bi-envelope fs-4 me-3"></i>
+        <i class="bi bi-bell fs-4 me-3"></i>
+
+        <div class="d-flex align-items-center bg-light px-3 py-2 rounded-3">
+            <span class="fw-bold bg-primary text-white px-2 py-1 rounded me-2">ZT</span>
+            <span class="fw-semibold">Zulaiqah Tony</span>
+            <i class="bi bi-chevron-down ms-2"></i>
+        </div>
+    </div>
+</div>
+
+<div class="welcome-box mb-4 d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="fw-bold mb-2">Hi, Zulaiqah</h2>
+        <p class="text-muted mb-0">Welcome back on dashboard :)!</p>
+        <p class="text-muted mb-0">Start Your Woooork!</p>
+    </div>
+
+    <div class="welcome-illustration">
+        <img src="Images/Business_laptop_Photos_-_Download_Free_High-Quality_Pictures___Freepik-removebg-preview.png" alt="">
+    </div>
+</div>
+
+<h6 class="fw-bold mb-3 text-muted">Overview</h6>
+
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="small-card" style="background:#f7c948;">
+            <div>14</div>
+            <small>Total Orders</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="small-card" style="background:#5b47c5;">
+            <div>RM 3,670.80</div>
+            <small>Total Sales</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="small-card" style="background:#f5528a;">
+            <div>89</div>
+            <small>Customers</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="small-card" style="background:#c8b7f3;">
+            <div>12</div>
+            <small>Products</small>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-5 g-4">
+
+    <div class="col-12 col-lg-6">
+        <div class="card shadow-sm table-striped table-hover text-center">
+            <div class="card-header bg-success-subtle">
+                <h5 class="mb-0">Latest Orders</h5>
+            </div>
+
+            <div class="card-body table-responsive">
+                <table class="table table-striped align-middle" id="latestOrdersTable">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Company</th>
+                            <th>Payment Status</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1001</td><td>Moda Market</td><td><span class="badge bg-success">Completed</span></td><td>RM 350.00</td></tr>
+                        <tr><td>1002</td><td>Trend Hive</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>RM 150.00</td></tr>
+                        <tr><td>1003</td><td>Vogue Vault</td><td><span class="badge bg-danger">Cancelled</span></td><td>RM 230.00</td></tr>
+                        <tr><td>1004</td><td>Chic Cart</td><td><span class="badge bg-success">Completed</span></td><td>RM 400.00</td></tr>
+                        <tr><td>1005</td><td>Shop Nest</td><td><span class="badge bg-danger">Cancelled</span></td><td>RM 420.00</td></tr>
+                        <tr><td>1006</td><td>Quick Pick</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>RM 330.00</td></tr>
+                        <tr><td>1007</td><td>Top Jeans</td><td><span class="badge bg-success">Completed</span></td><td>RM 430.00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-10 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success-subtle">
+                <h5 class="mb-0">History Orders</h5>
+            </div>
+
+            <div class="card-body table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Company</th>
+                            <th>Payment Status</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0901</td><td>Retro Shop</td><td><span class="badge bg-success">Completed</span></td><td>RM 100.00</td></tr>
+                        <tr><td>0902</td><td>Urban Mart</td><td><span class="badge bg-danger">Cancelled</span></td><td>RM 190.90</td></tr>
+                        <tr><td>0903</td><td>Fashion Hub</td><td><span class="badge bg-success">Completed</span></td><td>RM 280.90</td></tr>
+                        <tr><td>0904</td><td>Vintage Style</td><td><span class="badge bg-danger">Cancelled</span></td><td>RM 300.00</td></tr>
+                        <tr><td>0905</td><td>Urbané</td><td><span class="badge bg-success">Completed</span></td><td>RM 159.00</td></tr>
+                        <tr><td>0906</td><td>Bare Threads</td><td><span class="badge bg-success">Completed</span></td><td>RM 330.00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-5 g-4">
+
+    <div class="col-10 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning-subtle text-center">
+                <h5 class="mb-0">Latest Orders Chart Distribution</h5>
+            </div>
+            <div class="card-body" style="height: 420px;">
+                <div id="ordersChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning-subtle text-center">
+                <h5 class="mb-0">History Order Distribution</h5>
+            </div>
+            <div class="card-body" style="height: 420x;">
+                <div id="HistoryOrderStatus"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+     
+</body>
+<script>
+function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+
+    localStorage.setItem('darkMode', isDark ? 'true' : 'false');
+
+    const icon = document.getElementById('modeIcon');
+    if (isDark) {
+        icon.classList.remove('bi-moon-fill');
+        icon.classList.add('bi-sun-fill');
+    } else {
+        icon.classList.remove('bi-sun-fill');
+        icon.classList.add('bi-moon-fill');
+    }
+}
+
+</script>
+ 
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#latestOrdersTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+});
+
+const tableRows = document.getElementById('latestOrdersTable').querySelectorAll('tbody tr');
+const companies = [];
+const totals = [];
+
+tableRows.forEach(row => {
+   const cells = row.getElementsByTagName('td');
+   companies.push(cells[1].innerText);
+   let total = cells[3].innerText.replace(/[^0-9.-]+/g,"");
+   totals.push(parseFloat(total));
+});
+
+var options = {
+   series: [{ data: totals }],
+   chart: { type: 'bar', height: 400, toolbar: { show: false } },
+   plotOptions: {
+       bar: { horizontal: true, borderRadius: 6, barHeight: '50%' }
+   },
+   dataLabels: { enabled: false },
+   xaxis: { categories: companies },
+   colors: ['#36A2EB'],
+};
+
+var chart = new ApexCharts(document.querySelector("#ordersChart"), options);
+chart.render();
+</script>
+
+<script>
+    var optionsHistory = {
+        series: [3, 2, 2], 
+        chart: {
+            type: 'pie',
+            height: 250
+        },
+        labels: ['Completed', 'Pending', 'Cancelled'],
+        colors: ['#28a745', '#ffc107', '#dc3545'],
+        legend: { position: 'bottom' },
+        responsive: [{
+            breakpoint: 576,
+            options: {
+                chart: { height: 300 },
+                legend: { position: 'bottom' }
+            }
+        }]
+    };
+
+    var chartHistory = new ApexCharts(
+        document.querySelector("#HistoryOrderStatus"), 
+        optionsHistory
+    );
+    chartHistory.render();
+
+if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    const icon = document.getElementById('modeIcon');
+    icon.classList.remove('bi-moon-fill');
+    icon.classList.add('bi-sun-fill');
+}
+
+</script>
+
+
+</body>
+<footer>
+        &copy; 2025 Nova Vibe Shop. All rights reserved.
+    </footer>
+</html>
